@@ -16,7 +16,7 @@
     <div class="sprinkles" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span><span>♡</span><span>✦</span><span>✳</span></div>
     <section id="lock" class="scene lock">
       <div class="cover">
-        <figure class="snapshot front"><img src="../Imgs/1.jpeg" alt="A photo of us"><figcaption>For my favorite person ♡</figcaption></figure>
+        <figure class="snapshot front"><img src="../Imgs/1.jpeg" alt="A photo of us" fetchpriority="high"><figcaption>For my favorite person ♡</figcaption></figure>
         <span class="sticker" aria-hidden="true">✿</span>
       </div>
       <form id="unlock" class="lock-form">
@@ -47,22 +47,25 @@
     <section id="invite" class="scene center" hidden>
       <p class="hand">psst... i made something for you ♡</p>
       <h1 tabindex="-1">wanna see it?</h1>
-      <img class="character" src="../Imgs/stickers/tulip-cat.png" alt="A kitten holding pink tulips">
+      <div class="cake-spot cake-spot--kitten">
+        <img class="character" src="../Imgs/stickers/tulip-cat.webp" alt="A kitten holding pink tulips" loading="lazy" decoding="async">
+        <button type="button" class="secret-cake" aria-label="Open a hidden birthday message" data-cake-message="If I could wrap up all the happiness you bring me, it still wouldn’t fit in this little gift.">🎂</button>
+      </div>
       <div class="actions"><button data-go="birthday">Yes ♡</button><button class="secondary" data-go="no">No ♡</button></div>
     </section>
 
     <section id="no" class="scene center" hidden>
       <h1 tabindex="-1">you hurt my tiny feelings...</h1>
-      <img class="character retry-cat" src="../Imgs/stickers/tulip-cat.png" alt="A kitten with a pink bow">
+      <img class="character retry-cat" src="../Imgs/stickers/tulip-cat-sad.webp" alt="A sad kitten with teary eyes holding pink tulips" loading="lazy" decoding="async">
       <button data-go="invite">Go back ♡</button>
     </section>
 
     <section id="birthday" class="scene center" hidden>
       <h1 class="sr-only" tabindex="-1">Happy Birthday!</h1>
-      <img class="birthday-word" src="../Imgs/stickers/birthday-title.png" alt="">
+      <img class="birthday-word" src="../Imgs/stickers/birthday-title.webp" alt="" loading="lazy" decoding="async">
       <div class="birthday-pictures">
-        <img class="party-cat" src="../Imgs/stickers/birthday-cat.png" alt="An orange kitten holding a birthday cake">
-        <figure class="snapshot birthday-photo"><img src="../Imgs/2.jpeg" alt="A favorite picture of us"><figcaption>Favorite Person ♡</figcaption></figure>
+        <img class="party-cat" src="../Imgs/stickers/birthday-cat.webp" alt="An orange kitten holding a birthday cake" loading="lazy" decoding="async">
+        <figure class="snapshot birthday-photo"><img src="../Imgs/2.webp" alt="A favorite picture of us" loading="lazy" decoding="async"><figcaption>Favorite Person ♡</figcaption></figure>
       </div>
       <button data-go="gifts">Open your gifts</button>
       <div id="confetti" aria-hidden="true"></div>
@@ -76,9 +79,9 @@
         </span>
       </h1>
       <div class="gift-grid">
-        <button class="gift" data-go="memories"><img src="../Imgs/stickers/camera.png" alt="">Memories</button>
-        <button class="gift" data-go="letter"><img src="../Imgs/stickers/envelope.png" alt="">A letter</button>
-        <button class="gift" data-go="music"><img src="../Imgs/stickers/cassette.png" alt="">Our song</button>
+        <button class="gift" data-go="memories"><img src="../Imgs/stickers/camera.webp" alt="" loading="lazy" decoding="async">Memories</button>
+        <button class="gift" data-go="letter"><img src="../Imgs/stickers/envelope.webp" alt="" loading="lazy" decoding="async">A letter</button>
+        <button class="gift" data-go="music"><img src="../Imgs/stickers/cassette.webp" alt="" loading="lazy" decoding="async">Our song</button>
       </div>
       <button class="secondary" data-go="birthday">Birthday card</button>
     </section>
@@ -95,22 +98,27 @@
       </form>
       <p id="search-status" class="sr-only" role="status"></p>
       <div id="results" class="photo-grid" hidden>
-        <figure class="snapshot"><img src="../Imgs/3.jpeg" alt="Our first featured memory"><figcaption>You ♡</figcaption></figure>
-        <figure class="snapshot"><img src="../Imgs/4.jpeg" alt="Our second featured memory"><figcaption>&amp; me</figcaption></figure>
-        <figure class="snapshot"><img src="../Imgs/5.jpeg" alt="Our third featured memory"><figcaption>Always ✦</figcaption></figure>
+        <figure class="snapshot"><img src="../Imgs/3.jpeg" alt="Our first featured memory" loading="lazy" decoding="async"><figcaption>You ♡</figcaption></figure>
+        <figure class="snapshot cake-spot cake-spot--photo">
+          <img src="../Imgs/4.jpeg" alt="Our second featured memory" loading="lazy" decoding="async">
+          <figcaption>&amp; me</figcaption>
+          <button type="button" class="secret-cake" aria-label="Open a hidden birthday message" data-cake-message="Of all the pictures we’ve taken, my favorite moments are the ones where we were laughing too hard to take one.">🎂</button>
+        </figure>
+        <figure class="snapshot"><img src="../Imgs/5.jpeg" alt="Our third featured memory" loading="lazy" decoding="async"><figcaption>Always ✦</figcaption></figure>
       </div>
       <button id="search-again" class="secondary" hidden>Search again</button>
       <button class="secondary back" data-go="gifts">Back to gifts</button>
     </section>
 
     <section id="letter" class="scene center" hidden>
-      <article class="letter">
+      <article class="letter cake-spot cake-spot--letter">
         <h1 class="sr-only" tabindex="-1">A birthday letter</h1>
         <p>Wishing you endless happiness, love, good health, and a thousand little reasons to smile. Never forget how special you are and how much you mean to me. You deserve every beautiful thing life has to offer.</p>
         <p>No matter where life takes us, I hope we never stop laughing together, sharing our silly moments, and creating memories we’ll always treasure.</p>
         <p>Thank you for being such a beautiful part of my life and making even ordinary days feel special.</p>
         <p>I hope your birthday is filled with love, laughter, and everything your heart wishes for. Stay the amazing person you are.</p>
         <p class="letter-signoff">Happy birthday, my favorite person! <span>I love you so much!</span></p>
+        <button type="button" class="secret-cake" aria-label="Open a hidden birthday message" data-cake-message="My birthday wish for you is more soft mornings, more reasons to smile, and more ordinary days we get to spend together.">🎂</button>
       </article>
       <button class="secondary back" data-go="gifts">Back to gifts</button>
     </section>
@@ -122,6 +130,12 @@
       <a class="external" href="https://www.youtube.com/watch?v=viimfQi_pUw" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
       <button class="secondary back" data-go="gifts">Back to gifts</button>
     </section>
+    <dialog class="cake-popup" id="cake-popup" aria-labelledby="cake-popup-title" aria-describedby="cake-popup-message">
+      <span class="cake-popup-icon" aria-hidden="true">🎂</span>
+      <h2 id="cake-popup-title">A little extra love</h2>
+      <p id="cake-popup-message"></p>
+      <form method="dialog"><button type="submit" autofocus>Close ♡</button></form>
+    </dialog>
   </main>
 </body>
 </html>

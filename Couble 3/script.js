@@ -136,3 +136,13 @@ function updateCounter() {
 
 updateCounter();
 const counterTimer = setInterval(updateCounter, 1000);
+
+const cakePopup = document.querySelector('#cake-popup');
+const cakeMessage = document.querySelector('#cake-popup-message');
+
+for (const cake of document.querySelectorAll('[data-cake-message]')) {
+  cake.addEventListener('click', () => {
+    cakeMessage.textContent = cake.dataset.cakeMessage;
+    cakePopup.showModal();
+  });
+}

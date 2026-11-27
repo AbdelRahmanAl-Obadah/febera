@@ -244,3 +244,44 @@ button:active { transform: translateY(2px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.cake-spot { position: relative; }
+.cake-spot--kitten .character { display: block; }
+.secret-cake {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1rem;
+  opacity: .63;
+  transition: opacity .2s, transform .2s;
+}
+.secret-cake:hover, .secret-cake:focus-visible { opacity: 1; transform: rotate(-10deg) scale(1.25); }
+.cake-spot--kitten .secret-cake { left: 5%; bottom: 9%; }
+.cake-spot--photo .secret-cake { right: 2px; top: 2px; }
+.cake-spot--letter .secret-cake { right: 3px; bottom: 3px; }
+.cake-popup {
+  width: min(380px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 27px;
+  border: 1px solid #d9abc3;
+  border-radius: 22px;
+  color: var(--ink);
+  background: #fff6ee;
+  box-shadow: 0 15px 50px #452e4840;
+  text-align: center;
+}
+.cake-popup[open] { animation: sticker .32s both; }
+.cake-popup::backdrop { background: #452e4866; }
+.cake-popup-icon { font-size: 2.5rem; }
+.cake-popup h2 { margin: 7px 0 12px; font: 600 1.65rem/1.15 var(--display-font); }
+.cake-popup p { margin-bottom: 18px; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) {
+  .cake-popup[open] { animation: none; }
+}
