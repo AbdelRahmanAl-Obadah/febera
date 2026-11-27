@@ -169,6 +169,11 @@ h1 {
 
 .card h2 { font-size: 1.25rem; }
 
+.passcode-note {
+  color: #655541;
+  font-size: .8rem;
+}
+
 .button {
   background: #f5e7c7;
   color: var(--gold);

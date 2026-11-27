@@ -1,4 +1,4 @@
-const passcode = '2022';
+const passcode = '1234';
 const field = document.querySelector('#passcode');
 const lockMessage = document.querySelector('#lock-message');
 const scenes = [...document.querySelectorAll('.scene')];
