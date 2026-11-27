@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>A birthday surprise ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=DynaPuff:wght@500;600;700&amp;family=Lora&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="book">
+    <div class="sprinkles" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span><span>♡</span><span>✦</span><span>✳</span></div>
+    <section id="lock" class="scene lock">
+      <div class="cover">
+        <figure class="snapshot front"><img src="../Imgs/1.jpeg" alt="A photo of us"><figcaption>For my favorite person ♡</figcaption></figure>
+        <span class="sticker" aria-hidden="true">✿</span>
+      </div>
+      <form id="unlock" class="lock-form">
+        <h1 tabindex="-1">Enter a passcode</h1>
+        <label for="passcode">Enter the four-digit passcode</label>
+        <input id="passcode" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required aria-describedby="lock-message">
+        <p id="lock-message" role="status"></p>
+        <div class="keypad" aria-label="Passcode keypad">
+          <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+          <button type="button" data-key="delete" aria-label="Delete last digit">⌫</button><button type="button" data-key="0">0</button><button class="confirm" type="submit" aria-label="Unlock">✓</button>
+        </div>
+      </form>
+      <footer class="together">
+        <p class="hand">Look how far we’ve come ♡</p>
+        <dl class="counter" aria-label="Time since January 1, 2022">
+          <div><dt>Years</dt><dd id="years">–</dd></div>
+          <div><dt>Days</dt><dd id="days">–</dd></div>
+          <div><dt>Hours</dt><dd id="hours">–</dd></div>
+          <div><dt>Minutes</dt><dd id="minutes">–</dd></div>
+          <div><dt>Seconds</dt><dd id="seconds">–</dd></div>
+        </dl>
+        <p class="counter-date">Since <time datetime="2022-01-01">January 1, 2022</time></p>
+      </footer>
+    </section>
+
+    <section id="invite" class="scene center" hidden>
+      <p class="hand">psst... i made something for you ♡</p>
+      <h1 tabindex="-1">wanna see it?</h1>
+      <img class="character" src="../Imgs/stickers/tulip-cat.png" alt="A kitten holding pink tulips">
+      <div class="actions"><button data-go="birthday">Yes ♡</button><button class="secondary" data-go="no">No ♡</button></div>
+    </section>
+
+    <section id="no" class="scene center" hidden>
+      <h1 tabindex="-1">you hurt my tiny feelings...</h1>
+      <img class="character retry-cat" src="../Imgs/stickers/tulip-cat.png" alt="A kitten with a pink bow">
+      <button data-go="invite">Go back ♡</button>
+    </section>
+
+    <section id="birthday" class="scene center" hidden>
+      <h1 class="sr-only" tabindex="-1">Happy Birthday!</h1>
+      <img class="birthday-word" src="../Imgs/stickers/birthday-title.png" alt="">
+      <div class="birthday-pictures">
+        <img class="party-cat" src="../Imgs/stickers/birthday-cat.png" alt="An orange kitten holding a birthday cake">
+        <figure class="snapshot birthday-photo"><img src="../Imgs/2.jpeg" alt="A favorite picture of us"><figcaption>Favorite Person ♡</figcaption></figure>
+      </div>
+      <button data-go="gifts">Open your gifts</button>
+      <div id="confetti" aria-hidden="true"></div>
+    </section>
+
+    <section id="gifts" class="scene center" hidden>
+      <h1 class="gift-heading" tabindex="-1" aria-label="click on each item to open">
+        <span class="gift-heading-words" aria-hidden="true">
+          <span>click</span> <span>on</span> <span>each</span>
+          <span>item</span> <span>to</span> <span>open</span>
+        </span>
+      </h1>
+      <div class="gift-grid">
+        <button class="gift" data-go="memories"><img src="../Imgs/stickers/camera.png" alt="">Memories</button>
+        <button class="gift" data-go="letter"><img src="../Imgs/stickers/envelope.png" alt="">A letter</button>
+        <button class="gift" data-go="music"><img src="../Imgs/stickers/cassette.png" alt="">Our song</button>
+      </div>
+      <button class="secondary" data-go="birthday">Birthday card</button>
+    </section>
+
+    <section id="memories" class="scene center" hidden>
+      <h1 class="memories-title" tabindex="-1">Memories</h1>
+      <form id="search" role="search">
+        <label class="sr-only" for="query">Search our memories</label>
+        <div class="search-bar"><input type="search" id="query" placeholder="you &amp; me"><button type="submit" aria-label="Search memories">⌕</button></div>
+        <p class="hand">Every search leads back to us ♡</p>
+        <p>Press Enter or click the search icon to reveal our memories ♡</p>
+        <div class="actions suggestions"><button type="button" class="secondary" data-query="you &amp; me">you &amp; me</button><button type="button" class="secondary" data-query="our memories">our memories</button><button type="button" class="secondary" data-query="forever ♡">forever ♡</button></div>
+        <button type="submit">Search memories</button>
+      </form>
+      <p id="search-status" class="sr-only" role="status"></p>
+      <div id="results" class="photo-grid" hidden>
+        <figure class="snapshot"><img src="../Imgs/3.jpeg" alt="Our first featured memory"><figcaption>You ♡</figcaption></figure>
+        <figure class="snapshot"><img src="../Imgs/4.jpeg" alt="Our second featured memory"><figcaption>&amp; me</figcaption></figure>
+        <figure class="snapshot"><img src="../Imgs/5.jpeg" alt="Our third featured memory"><figcaption>Always ✦</figcaption></figure>
+      </div>
+      <button id="search-again" class="secondary" hidden>Search again</button>
+      <button class="secondary back" data-go="gifts">Back to gifts</button>
+    </section>
+
+    <section id="letter" class="scene center" hidden>
+      <article class="letter">
+        <h1 class="sr-only" tabindex="-1">A birthday letter</h1>
+        <p>Wishing you endless happiness, love, good health, and a thousand little reasons to smile. Never forget how special you are and how much you mean to me. You deserve every beautiful thing life has to offer.</p>
+        <p>No matter where life takes us, I hope we never stop laughing together, sharing our silly moments, and creating memories we’ll always treasure.</p>
+        <p>Thank you for being such a beautiful part of my life and making even ordinary days feel special.</p>
+        <p>I hope your birthday is filled with love, laughter, and everything your heart wishes for. Stay the amazing person you are.</p>
+        <p class="letter-signoff">Happy birthday, my favorite person! <span>I love you so much!</span></p>
+      </article>
+      <button class="secondary back" data-go="gifts">Back to gifts</button>
+    </section>
+
+    <section id="music" class="scene center" hidden>
+      <h1 tabindex="-1">Ocean Eyes</h1>
+      <p class="hand">Billie Eilish</p>
+      <div class="video-shell" id="player"></div>
+      <a class="external" href="https://www.youtube.com/watch?v=viimfQi_pUw" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+      <button class="secondary back" data-go="gifts">Back to gifts</button>
+    </section>
+  </main>
+</body>
+</html>

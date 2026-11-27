@@ -948,7 +948,7 @@ body{
     <div class="scene-chip" data-chip="memory one"></div>
     <div class="photo-frame fade-scale-frame">
       <div class="photo-inner">
-        <img src="Imgs/1.jpeg" alt="Memory 1" loading="lazy">
+        <img src="../Imgs/1.jpeg" alt="Memory 1" loading="lazy">
         <div class="light-sweep"></div>
       </div>
       <p class="caption">That moment</p>
@@ -970,7 +970,7 @@ body{
     <div class="perspective-wrap">
       <div class="photo-card-3d tilt-card">
         <div class="photo-inner">
-          <img src="Imgs/2.jpeg" alt="Memory 2" loading="lazy">
+          <img src="../Imgs/2.jpeg" alt="Memory 2" loading="lazy">
         </div>
         <div class="card-shine"></div>
       </div>
@@ -983,7 +983,7 @@ body{
     <div class="scene-chip" data-chip="memory three"></div>
     <div class="masked-reveal-wrap">
       <div class="mask-reveal">
-        <img src="Imgs/3.jpeg" alt="Memory 3" loading="lazy">
+        <img src="../Imgs/3.jpeg" alt="Memory 3" loading="lazy">
       </div>
       <p class="caption">Worth it</p>
     </div>
@@ -1004,7 +1004,7 @@ body{
     <div class="glass-float">
       <div class="glass-border"></div>
       <div class="photo-inner">
-        <img src="Imgs/4.jpeg" alt="Memory 4" loading="lazy">
+        <img src="../Imgs/4.jpeg" alt="Memory 4" loading="lazy">
       </div>
       <p class="caption">Just us</p>
     </div>
@@ -1015,7 +1015,7 @@ body{
     <div class="scene-chip" data-chip="memory five"></div>
     <div class="parallax-wrap">
       <div class="parallax-c">
-        <img src="Imgs/5.jpeg" alt="Memory 5" loading="lazy" class="parallax-img">
+        <img src="../Imgs/5.jpeg" alt="Memory 5" loading="lazy" class="parallax-img">
       </div>
       <p class="caption">Felt real</p>
     </div>
@@ -1026,7 +1026,7 @@ body{
     <div class="scene-chip" data-chip="memory six"></div>
     <div class="blur-wrap">
       <div class="blur-photo">
-        <img src="Imgs/6.jpeg" alt="Memory 6" loading="lazy">
+        <img src="../Imgs/6.jpeg" alt="Memory 6" loading="lazy">
         <div class="blur-ov"></div>
       </div>
       <p class="caption">Coming into focus</p>
@@ -1048,11 +1048,11 @@ body{
       </div>
     </div>
     <div id="tl-content">
-      <div class="t-content active" data-i="0"><img src="Imgs/7.jpeg" alt="Beginning" loading="lazy"><p class="caption">First spark</p></div>
-      <div class="t-content" data-i="1"><img src="Imgs/8.jpeg" alt="Laughter" loading="lazy"><p class="caption">Pure joy</p></div>
-      <div class="t-content" data-i="2"><img src="Imgs/9.jpeg" alt="Warmth" loading="lazy"><p class="caption">So warm</p></div>
-      <div class="t-content" data-i="3"><img src="Imgs/10.jpeg" alt="Together" loading="lazy"><p class="caption">Side by side</p></div>
-      <div class="t-content" data-i="4"><img src="Imgs/11.jpeg" alt="Always" loading="lazy"><p class="caption">Every time</p></div>
+      <div class="t-content active" data-i="0"><img src="../Imgs/7.jpeg" alt="Beginning" loading="lazy"><p class="caption">First spark</p></div>
+      <div class="t-content" data-i="1"><img src="../Imgs/8.jpeg" alt="Laughter" loading="lazy"><p class="caption">Pure joy</p></div>
+      <div class="t-content" data-i="2"><img src="../Imgs/9.jpeg" alt="Warmth" loading="lazy"><p class="caption">So warm</p></div>
+      <div class="t-content" data-i="3"><img src="../Imgs/10.jpeg" alt="Together" loading="lazy"><p class="caption">Side by side</p></div>
+      <div class="t-content" data-i="4"><img src="../Imgs/11.jpeg" alt="Always" loading="lazy"><p class="caption">Every time</p></div>
     </div>
   </section>
 
@@ -1061,7 +1061,7 @@ body{
     <div class="scene-chip" data-chip="memory twelve"></div>
     <div class="depth-reveal">
       <div class="depth-bg">
-        <img src="Imgs/12.jpeg" alt="Memory 12" loading="lazy">
+        <img src="../Imgs/12.jpeg" alt="Memory 12" loading="lazy">
       </div>
       <div class="depth-frame"></div>
       <p class="caption">Deeper still</p>
@@ -1894,7 +1894,7 @@ function initVote(){
 
   for(let i=0;i<13;i++){
     const card=document.createElement('div'); card.className='vote-card'; card.dataset.idx=i;
-    const img=document.createElement('img'); img.src=`Imgs/${i+1}.jpeg`; img.alt=`Memory ${i+1}`; img.loading='lazy';
+    const img=document.createElement('img'); img.src=`../Imgs/${i+1}.jpeg`; img.alt=`Memory ${i+1}`; img.loading='lazy';
     const ov=document.createElement('div'); ov.className='vote-ov';
     const chk=document.createElement('div'); chk.className='vote-check'; chk.textContent='✓';
     const num=document.createElement('div'); num.className='vote-num'; num.textContent=`#${i+1}`;
@@ -2080,7 +2080,7 @@ function initFinale(){
     const img=new Image();
     img.onload=()=>{loaded++;if(loaded===N)start();};
     img.onerror=()=>{loaded++;if(loaded===N)start();};
-    img.src=`Imgs/${i}.jpeg`;
+    img.src=`../Imgs/${i}.jpeg`;
     imgs.push(img);
   }
   calcLayout();

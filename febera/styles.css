@@ -65,7 +65,7 @@ h1 {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   margin-top: 28px;
 }
@@ -98,6 +98,14 @@ h1 {
   --title: #3b2d24;
   --accent: #a83d60;
   background: #f4ead8;
+}
+
+.preview--birthday {
+  --window: #fff3e7;
+  --toolbar: #eed5ed;
+  --title: #452e48;
+  --accent: #a64c79;
+  background: #f5dfe9;
 }
 
 .preview-window {
@@ -138,7 +146,7 @@ h1 {
   color: var(--title, #fff1de);
 }
 
-.preview-title { font: italic clamp(.95rem, 3.8vw, 2rem) Georgia, serif; }
+.preview-title { font: italic clamp(.95rem, 2.5vw, 1.65rem) Georgia, serif; }
 .preview-title span { color: var(--accent, #f4c2c2); }
 
 .preview-content img {
@@ -174,7 +182,7 @@ h1 {
   font-size: .875rem;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 720px) {
   .grid { grid-template-columns: 1fr; gap: 16px; }
   .card-body { padding-block: 16px; }
 }
