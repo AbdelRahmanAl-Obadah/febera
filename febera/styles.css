@@ -30,16 +30,13 @@ h1, h2 { margin: 0; }
 
 .top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 8px;
+  justify-items: center;
   padding-block: 16px;
 }
 
-.top > :first-child { grid-column: 2; }
 .logo { display: block; width: clamp(100px, 17vw, 148px); height: auto; }
 
-.lang, .button {
+.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -49,9 +46,6 @@ h1, h2 { margin: 0; }
   font-size: .9rem;
   font-weight: 650;
 }
-
-.lang { justify-self: end; border: 1px solid var(--line); }
-.lang:hover { background: #fff4dc; }
 
 main {
   display: grid;

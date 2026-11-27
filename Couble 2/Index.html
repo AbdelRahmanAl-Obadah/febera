@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ALex & LoLo ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -849,35 +849,15 @@ body{
   -webkit-text-fill-color:transparent;animation:gshimmer 3s linear infinite;
 }
 
-/* ═══════ MOBILE ═══════ */
-@media(max-width:600px){
-  .scene{padding:14px 12px}
-  .name-reveal{flex-direction:column;gap:.25rem;align-items:center}
-  .amp{display:none}
-  .name-a::after{content:' ♡ ';color:var(--rose)}
-  .photo-inner,.photo-card-3d,.mask-reveal,.parallax-c,.blur-photo,.depth-bg,.glass-float,.masked-reveal-wrap,.parallax-wrap,.blur-wrap,.depth-reveal{max-width:88vw}
-  #tl-track{width:90vw}
-  #tl-content{width:80vw;min-height:80vw}
-  .quote-card{height:108px}
-  .quiz-opts{grid-template-columns:1fr}
-  #toast{bottom:16px;max-width:80vw;font-size:.68rem;padding:7px 14px;text-align:center}
-  #music-btn{top:12px;right:12px}
-  #pring{bottom:10px;right:10px}
-  .thanks-names{flex-direction:column;gap:1.2rem}
-  .thanks-div{display:none}
-  .stats-grid{gap:.5rem}
-  .stat-n{font-size:clamp(1.8rem,9vw,3rem)}
-  .vote-grid{grid-template-columns:repeat(3,1fr)}
-}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
 <link rel="stylesheet" href="../febera/template-navigation.css">
-<script src="../febera/script.js" defer></script>
+<link rel="stylesheet" href="../febera/template-mobile.css">
 </head>
 <body>
-<a class="template-back" data-template-back href="../febera/en.html#templates">Back</a>
+<a class="template-back" href="../febera/index.html#templates">Back</a>
 
 <!-- HEARTS RAIN -->
 <div id="hearts-rain"></div>
@@ -1580,12 +1560,13 @@ heartEl.addEventListener('touchend',()=>clearTimeout(hht));
 function initMain(){
   gsap.registerPlugin(ScrollTrigger);
 
-  // Lenis
-  const lenis=new Lenis({lerp:.09,smoothWheel:true});
-  S.lenis=lenis;
-  lenis.on('scroll',ScrollTrigger.update);
-  gsap.ticker.add(t=>lenis.raf(t*1000));
-  gsap.ticker.lagSmoothing(0);
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && typeof Lenis === 'function') {
+    const lenis=new Lenis({lerp:.09,smoothWheel:true});
+    S.lenis=lenis;
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));
+    gsap.ticker.lagSmoothing(0);
+  }
 
   /* — Scene chips — */
   document.querySelectorAll('.scene-chip').forEach(chip=>{
@@ -1726,7 +1707,6 @@ function initMain(){
     };
     card.addEventListener('click',flip);
     card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}});
-    card.addEventListener('touchend',e=>{e.preventDefault();flip();},{passive:false});
     if(window.matchMedia('(hover:hover)').matches){
       card.addEventListener('mouseenter',()=>gsap.to(card,{rotate:(Math.random()-.5)*3,scale:1.04,duration:.3,ease:'power2.out'}));
       card.addEventListener('mouseleave',()=>gsap.to(card,{rotate:0,scale:1,duration:.5,ease:'elastic.out(1,.5)'}));
@@ -1865,6 +1845,7 @@ function initTimeline(){
   window.addEventListener('touchmove',handleDrag,{passive:true});
   window.addEventListener('mouseup',()=>drag=false);
   window.addEventListener('touchend',()=>drag=false);
+  window.addEventListener('touchcancel',()=>drag=false);
   track.setAttribute('tabindex','0');
   track.addEventListener('keydown',e=>{
     if(e.key==='ArrowRight')goTo(cur+1);
