@@ -12,6 +12,7 @@
   <script src="script.js" defer></script>
 </head>
 <body class="tickets">
+  <div class="reading-progress" aria-hidden="true"></div>
   <header class="top-bar"><a href="../../index.html#templates">Template gallery</a></header>
   <main>
     <div class="ornaments" aria-hidden="true">
@@ -29,6 +30,7 @@
         <h1 id="title">Tickets to Ordinary Days</h1>
         <p class="dedication">I’d save you a seat anywhere.</p>
         <a class="start" href="#tickets">Open the ticket book</a>
+        <p class="scroll-cue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Scroll to explore</p>
       </div>
       <div class="hero-art"><svg class="motif" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 13h36v7a4 4 0 0 0 0 8v7H6v-7a4 4 0 0 0 0-8v-7Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M31 14v20" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/><path d="m18 18 2 4 4 1-3 3v4l-3-2-4 2 1-4-3-3 4-1Z" fill="currentColor"/></svg></div>
     </section>
@@ -52,6 +54,10 @@
         <svg class="motif" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 13h36v7a4 4 0 0 0 0 8v7H6v-7a4 4 0 0 0 0-8v-7Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M31 14v20" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/><path d="m18 18 2 4 4 1-3 3v4l-3-2-4 2 1-4-3-3 4-1Z" fill="currentColor"/></svg>
         <h2 id="memory-title-1">The long walk</h2>
         <p>Valid for one walk with no route, no step count, and at least one completely unnecessary detour for a snack.</p>
+        <details class="extra-note">
+          <summary>Read the fine print</summary>
+          <p>Dress code: shoes you don’t mind getting dusty.</p>
+        </details>
         <nav class="scene-actions" aria-label="Memory navigation">
           <a class="secondary" href="#tickets">Back to the ticket book</a>
           <a class="start" href="#memory-2">Next ticket</a>
@@ -64,6 +70,10 @@
         <svg class="motif" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 13h36v7a4 4 0 0 0 0 8v7H6v-7a4 4 0 0 0 0-8v-7Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M31 14v20" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/><path d="m18 18 2 4 4 1-3 3v4l-3-2-4 2 1-4-3-3 4-1Z" fill="currentColor"/></svg>
         <h2 id="memory-title-2">The rainy afternoon</h2>
         <p>Redeem on a day when the rain cancels everything. Includes something warm to drink and no obligation to be productive.</p>
+        <details class="extra-note">
+          <summary>Read the fine print</summary>
+          <p>Rain checks accepted. Showing up in slippers is encouraged.</p>
+        </details>
         <nav class="scene-actions" aria-label="Memory navigation">
           <a class="secondary" href="#memory-1">Previous ticket</a>
           <a class="secondary" href="#tickets">Choose another</a>
@@ -77,6 +87,10 @@
         <svg class="motif" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 13h36v7a4 4 0 0 0 0 8v7H6v-7a4 4 0 0 0 0-8v-7Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M31 14v20" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/><path d="m18 18 2 4 4 1-3 3v4l-3-2-4 2 1-4-3-3 4-1Z" fill="currentColor"/></svg>
         <h2 id="memory-title-3">The wrong turn</h2>
         <p>For wherever we end up after missing the turn. Bonus points if it turns into a place we keep going back to.</p>
+        <details class="extra-note">
+          <summary>Read the fine print</summary>
+          <p>A good story counts as a successful arrival.</p>
+        </details>
         <nav class="scene-actions" aria-label="Memory navigation">
           <a class="secondary" href="#memory-2">Previous ticket</a>
           <a class="secondary" href="#tickets">Choose another</a>
@@ -90,6 +104,10 @@
         <svg class="motif" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 13h36v7a4 4 0 0 0 0 8v7H6v-7a4 4 0 0 0 0-8v-7Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M31 14v20" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/><path d="m18 18 2 4 4 1-3 3v4l-3-2-4 2 1-4-3-3 4-1Z" fill="currentColor"/></svg>
         <h2 id="memory-title-4">One more day</h2>
         <p>Save this for when you miss me. It’s good for one more thoroughly unremarkable day together. Those tend to be the ones I remember.</p>
+        <details class="extra-note">
+          <summary>Read the fine print</summary>
+          <p>This ticket never expires. Keep it somewhere you’ll find it again.</p>
+        </details>
         <nav class="scene-actions" aria-label="Memory navigation">
           <a class="secondary" href="#memory-3">Previous ticket</a>
           <a class="secondary" href="#tickets">Choose another</a>
