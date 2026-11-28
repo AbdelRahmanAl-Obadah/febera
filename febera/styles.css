@@ -227,3 +227,30 @@ h1 {
 }
 
 .preview-envelope svg { width: 64%; height: 64%; }
+
+.gift-preview {
+  display: grid;
+  grid-template-columns: 1fr .75fr;
+  align-items: center;
+  gap: 8px;
+  aspect-ratio: 16 / 10;
+  padding: 11%;
+  overflow: hidden;
+  border-radius: 15px 15px 0 0;
+  background: var(--gift-bg);
+  color: var(--gift-ink);
+}
+.gift-preview-title { font: var(--gift-font); line-height: .98; overflow-wrap: anywhere; }
+.gift-preview img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 2px solid currentColor; transform: rotate(7deg); }
+.gift-preview--stars { --gift-bg: radial-gradient(ellipse, #4e3e75, #211939); --gift-ink: #f1ddff; --gift-font: italic 1.5rem Baskerville, Georgia, serif; }
+.gift-preview--stars img { border-radius: 50%; transform: rotate(-7deg); }
+.gift-preview--garden { --gift-bg: #dce7d0; --gift-ink: #30402c; --gift-font: italic 1.35rem Baskerville, Georgia, serif; }
+.gift-preview--garden img { border-radius: 48% 48% 3px 3px; }
+.gift-preview--film { --gift-bg: #332721; --gift-ink: #ffdabc; --gift-font: 800 1.45rem Impact, "Arial Narrow", sans-serif; }
+.gift-preview--film img { border: 5px solid #171615; transform: rotate(-7deg); }
+.gift-preview--tickets { --gift-bg: #f3d5aa; --gift-ink: #793c2a; --gift-font: 700 1rem "Courier New", monospace; }
+.gift-preview--tickets img { border-style: dashed; }
+.card-description { margin: 0; font-size: .87rem; color: #655541; }
+@media (min-width: 721px) and (max-width: 880px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
