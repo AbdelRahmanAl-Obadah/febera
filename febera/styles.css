@@ -191,3 +191,39 @@ h1 {
   .grid { grid-template-columns: 1fr; gap: 16px; }
   .card-body { padding-block: 16px; }
 }
+
+.preview--mail {
+  --window: #62150d;
+  --toolbar: #3d0e09;
+  --title: #ffedce;
+  background: #ead5c1;
+}
+
+.preview-envelope {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.4;
+  border-radius: 3px;
+  background:
+    linear-gradient(30deg, transparent 49%, #d1a56e 50%, transparent 51%),
+    linear-gradient(-30deg, transparent 49%, #d1a56e 50%, transparent 51%),
+    #f8db9f;
+}
+
+.preview-envelope span {
+  display: grid;
+  place-items: center;
+  width: 42%;
+  aspect-ratio: 1;
+  border: 2px solid #d86b43;
+  border-radius: 50%;
+  background: #a72017;
+  color: #ffd2a7;
+  font-size: .75rem;
+}
+
+@media (min-width: 721px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.preview-envelope svg { width: 64%; height: 64%; }
