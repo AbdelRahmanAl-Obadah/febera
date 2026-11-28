@@ -1,0 +1,69 @@
+.stars {
+  color-scheme: dark;
+  --ground: #100f26;
+  --ink: #f5e8ff;
+  --accent: #d7b6ff;
+  --line: #a891ce55;
+  --card: #211b3c;
+  --glow: #c098ff;
+  --hero: radial-gradient(ellipse at 73% 46%, #403064 0%, #201a3d 40%, #100f26 80%);
+  --display: "Instrument Serif", "Baskerville", Georgia, serif;
+  --weight: 400;
+}
+.stars h1 { font-style: italic; }
+.stars .hero-art {
+  aspect-ratio: 1;
+  border: 1px solid #b998ef55;
+  border-radius: 50%;
+  background: radial-gradient(circle, #c299ff33, #7a4cc926 42%, transparent 69%);
+  box-shadow: 0 0 80px #a778ff26, inset 0 0 50px #a778ff29;
+}
+.stars .hero-art::before, .stars .hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 11% -8%;
+  border: 1px solid #b998ef70;
+  border-radius: 50%;
+  transform: rotate(-28deg);
+  animation: orbit 12s ease-in-out infinite alternate;
+}
+.stars .hero-art::after { inset: -8% 24%; transform: rotate(34deg); animation-direction: alternate-reverse; }
+.stars .hero-art .motif { filter: drop-shadow(0 0 22px #c6a0ffb0); animation: shimmer 4s ease-in-out infinite alternate; }
+.constellation { position: absolute; z-index: -1; inset: 7% 0 auto 31%; width: 72%; height: 86%; color: #d9bcfa; opacity: .5; }
+.constellation path { fill: none; stroke: currentColor; stroke-width: .7; stroke-dasharray: 385; animation: trace 2.4s ease-out both; }
+.constellation circle { fill: currentColor; animation: shimmer 3s ease-in-out infinite alternate; }
+
+
+.stars {
+  --frame: 1px solid #c5a2ff68;
+  --frame-radius: 34px 9px;
+  --ornament: #f8c7ff;
+  --photo-ratio: 1;
+}
+.stars main { background: radial-gradient(circle at 75% 29%, #ea8ccd2c, transparent 26%), var(--hero); }
+.stars .hub { justify-items: center; text-align: center; }
+.stars .hub .constellation { inset: 16% 9% auto; width: 82%; height: 70%; }
+.stars .choices { width: min(100%, 750px); grid-template-columns: repeat(4,minmax(0,1fr)); gap: 15px; }
+.stars .choice {
+  aspect-ratio: 1;
+  align-content: center;
+  justify-items: center;
+  border: 1px solid #d6adff80;
+  border-radius: 50%;
+  background: radial-gradient(circle,#704f9c,#291e48 70%);
+  text-align: center;
+}
+.stars .choice:nth-child(even) { translate: 0 20px; }
+.stars .choice.is-lit { box-shadow: inset 0 0 31px #edacff80, 0 0 18px #ae80f150; }
+.stars .choice:hover .motif, .stars .starlight .story-copy .motif { animation: shimmer 1.7s ease-in-out infinite alternate; }
+.stars .portrait { padding: 10px; background: #dbc4f535; border: 1px solid #c8a4ef; border-radius: 49% 49% 6px 6px; box-shadow: 0 15px 48px #a878ed4d; }
+.stars .portrait img { border-radius: inherit; }
+.stars .closing-card { box-shadow: 0 0 78px #a26be33d; }
+@keyframes orbit { to { rotate: 37deg; } }
+@keyframes shimmer { from { opacity: .56; scale: .94; } to { opacity: 1; scale: 1.05; } }
+@keyframes trace { from { stroke-dashoffset: 385; } to { stroke-dashoffset: 0; } }
+@media (max-width: 700px) {
+  .stars .choices { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 350px; }
+  .stars .choice:nth-child(even) { translate: none; }
+  .stars .hub .constellation { inset: 23% 2% auto; width: 96%; }
+}

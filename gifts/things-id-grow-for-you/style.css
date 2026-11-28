@@ -1,0 +1,79 @@
+.garden {
+  --ground: #eff0df;
+  --ink: #2d3b2b;
+  --accent: #50663c;
+  --line: #74865b60;
+  --card: #f9f4e7;
+  --glow: #809357;
+  --hero: linear-gradient(135deg, #f4efdb, #dbe7d1);
+  --display: "Fraunces", "Baskerville", Georgia, serif;
+  --radius: 5px 20px 20px 5px;
+}
+.garden h1 { font-style: italic; font-size: clamp(3.25rem, 7.7vw, 7.4rem); }
+.garden .hero-art {
+  isolation: isolate;
+  aspect-ratio: .82;
+  max-height: 530px;
+  width: 85%;
+  border: 9px solid #fbf4df;
+  border-radius: 49% 49% 4% 4%;
+  background: linear-gradient(#203a2030, #203a2040), url("../../Imgs/3.jpeg") center 43% / cover;
+  box-shadow: 0 22px 60px #465b3f40;
+  transform: rotate(3deg);
+}
+.garden .hero-art .motif {
+  position: absolute;
+  left: -15%;
+  bottom: -5%;
+  width: 30%;
+  padding: 10px;
+  border: 1px solid #96a17d;
+  border-radius: 45% 45% 12% 12%;
+  color: #895063;
+  background: #fbf4df;
+  animation: sway 4s ease-in-out infinite alternate;
+  transform-origin: center bottom;
+}
+
+
+.garden {
+  --frame: 5px double #6f875e9d;
+  --frame-radius: 34px 15px;
+  --ornament: #a5536c;
+  --photo-ratio: 4 / 5;
+}
+.garden main { background: radial-gradient(at 87% 70%, #efbac577, transparent 30%), var(--hero); }
+.garden .hub { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; }
+.garden .hub .scene-actions { grid-column: 1 / -1; }
+.garden .choices { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.garden .choice {
+  padding: 24px 11px 17px;
+  min-height: 145px;
+  justify-items: center;
+  text-align: center;
+  border: 3px double #84936a;
+  border-radius: 55% 55% 12px 12px;
+  background: #fff1d7;
+}
+.garden .choice:nth-child(even) { background: #fbdce3; border-color: #b67e8d; translate: 0 10px; }
+.garden .choice .motif { transform-origin: bottom; }
+.garden .choice.is-blooming .motif, .garden .in-bloom .story-copy .motif { color: #994c65; animation: sway 3s ease-in-out infinite alternate; }
+.garden .portrait {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 9px;
+  border: 5px double #7d8f66;
+  border-radius: 49% 49% 10px 10px;
+  background: #fff5de;
+  transform: rotate(4deg);
+  box-shadow: 0 14px 39px #465e3f55;
+}
+.garden .portrait img { border-radius: inherit; }
+.garden .story-copy { grid-column: 1; grid-row: 1; }
+.garden .closing-card { background: #fce2e2; }
+@keyframes sway { from { rotate: -12deg; } to { rotate: 7deg; } }
+@media (max-width: 700px) {
+  .garden .hub { grid-template-columns: 1fr; }
+  .garden .portrait, .garden .story-copy { grid-column: auto; grid-row: auto; }
+  .garden .portrait { width: min(81%, 350px); margin-inline: auto; }
+}
